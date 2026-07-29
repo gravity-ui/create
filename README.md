@@ -83,6 +83,7 @@ Three shapes: app-builder layout (frontend and/or backend selected), plain TS en
 ```
 .
 |-- .gitignore
+|-- .nvmrc
 |-- .prettierrc.js
 |-- .stylelintrc.json          # only with styles
 |-- README.md
