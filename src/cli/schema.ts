@@ -1,5 +1,6 @@
 import {z} from 'zod';
 
+import {DEFAULT_NODE_VERSION, SUPPORTED_NODE_VERSIONS} from '../utils/constants.js';
 import {validateDestination} from '../utils/destination.js';
 
 export type FlagGroup = 'project' | 'mode' | 'other';
@@ -53,6 +54,17 @@ export const CliSchema = z
                     description: 'Project language',
                     group: 'project',
                     placeholder: '<ts|js>',
+                }),
+            ),
+
+        'node-version': z
+            .enum(SUPPORTED_NODE_VERSIONS)
+            .optional()
+            .meta(
+                flagMeta({
+                    description: 'Node.js version for the generated project',
+                    group: 'project',
+                    placeholder: '<22|24>',
                 }),
             ),
 
@@ -180,8 +192,12 @@ export type ParsedCli = z.infer<typeof CliSchema>;
  */
 export const YES_DEFAULTS = {
     language: 'ts',
+    'node-version': DEFAULT_NODE_VERSION,
     frontend: true,
     styles: true,
     react: true,
     backend: false,
-} satisfies Pick<ParsedCli, 'language' | 'frontend' | 'styles' | 'react' | 'backend'>;
+} satisfies Pick<
+    ParsedCli,
+    'language' | 'node-version' | 'frontend' | 'styles' | 'react' | 'backend'
+>;

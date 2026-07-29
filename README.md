@@ -21,6 +21,7 @@ npm create @gravity-ui
 | --- | --- |
 | `--out <path>` | Destination folder for the new project |
 | `--language <ts\|js>` | Project language (ts\|js) |
+| `--node-version <22\|24>` | Node.js version for the generated project (22\|24) |
 | `--frontend, --no-frontend` | Include frontend setup |
 | `--styles, --no-styles` | Include stylelint (requires --frontend) |
 | `--react, --no-react` | Include React + JSX transform (requires --frontend) |

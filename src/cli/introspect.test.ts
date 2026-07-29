@@ -12,6 +12,7 @@ test.describe('listFields', () => {
             [
                 'out',
                 'language',
+                'node-version',
                 'frontend',
                 'styles',
                 'react',
@@ -48,6 +49,10 @@ test.describe('listFields', () => {
         const language = fields.find((f) => f.name === 'language');
         t.assert.equal(language?.kind, 'enum');
         t.assert.deepEqual(language?.choices, ['ts', 'js']);
+
+        const nodeVersion = fields.find((f) => f.name === 'node-version');
+        t.assert.equal(nodeVersion?.kind, 'enum');
+        t.assert.deepEqual(nodeVersion?.choices, ['22', '24']);
     });
 
     test('classifies plain string fields as kind "string"', (t: TestContext) => {

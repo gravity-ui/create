@@ -4,9 +4,10 @@ import {parseCli} from './args.js';
 
 test.describe('parseCli', () => {
     test('parses string and enum flags', (t: TestContext) => {
-        const result = parseCli(['--out', './my-app', '--language', 'ts']);
+        const result = parseCli(['--out', './my-app', '--language', 'ts', '--node-version', '22']);
         t.assert.equal(result.out, './my-app');
         t.assert.equal(result.language, 'ts');
+        t.assert.equal(result['node-version'], '22');
     });
 
     test('parses boolean flags', (t: TestContext) => {
@@ -52,6 +53,7 @@ test.describe('parseCli', () => {
 
     test('formats a zod error for a flag with --prefix', (t: TestContext) => {
         t.assert.throws(() => parseCli(['--language', 'cobol']), /^Error: --language: /);
+        t.assert.throws(() => parseCli(['--node-version', '20']), /^Error: --node-version: /);
     });
 
     test('formats the out field error without a -- prefix', (t: TestContext) => {

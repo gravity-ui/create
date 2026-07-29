@@ -57,6 +57,7 @@ test.describe('runPromptFlow', () => {
             out: './my-app',
             registry: 'https://registry.example.com',
             language: 'ts',
+            'node-version': '22',
             frontend: true,
             styles: true,
             react: true,
@@ -69,6 +70,7 @@ test.describe('runPromptFlow', () => {
         t.assert.equal(model.projectName, path.basename(model.destination));
         t.assert.equal(model.registry, 'https://registry.example.com');
         t.assert.equal(model.language, 'ts');
+        t.assert.equal(model.nodeVersion, '22');
         t.assert.deepStrictEqual(model.frontend, ['styles', 'react']);
         t.assert.equal(model.hasBackend, true);
     });
@@ -80,6 +82,7 @@ test.describe('runPromptFlow', () => {
         await runPromptFlow(model, cli, createFakePrompter());
 
         t.assert.equal(model.language, 'ts');
+        t.assert.equal(model.nodeVersion, '24');
         t.assert.deepStrictEqual(model.frontend, ['styles', 'react']);
         t.assert.equal(model.hasBackend, false);
         t.assert.equal(model.registry, undefined);
@@ -117,6 +120,7 @@ test.describe('runPromptFlow', () => {
             },
             select: {
                 Language: 'js',
+                'Node.js version': '22',
                 'Does your project have a frontend?': true,
                 'Will your project have styles?': false,
                 'Will your project use React?': true,
@@ -130,13 +134,20 @@ test.describe('runPromptFlow', () => {
         t.assert.equal(model.projectName, path.basename(model.destination));
         t.assert.equal(model.registry, 'https://custom.registry');
         t.assert.equal(model.language, 'js');
+        t.assert.equal(model.nodeVersion, '22');
         t.assert.deepStrictEqual(model.frontend, ['react']);
         t.assert.equal(model.hasBackend, true);
     });
 
     test('interactive registry declined leaves registry unset', async (t: TestContext) => {
         const model = createEmptyModel();
-        const cli = baseCli({out: './my-app', language: 'ts', frontend: false, backend: false});
+        const cli = baseCli({
+            out: './my-app',
+            language: 'ts',
+            'node-version': '24',
+            frontend: false,
+            backend: false,
+        });
         const prompter = createFakePrompter({
             confirm: {
                 'Use custom npm registry?': false,
@@ -154,6 +165,7 @@ test.describe('runPromptFlow', () => {
             out: './my-app',
             registry: 'https://x.example.com',
             language: 'ts',
+            'node-version': '24',
             backend: false,
         });
         const prompter = createFakePrompter({

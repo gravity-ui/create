@@ -19,6 +19,17 @@ test.describe('base generator', () => {
         t.assert.deepEqual(pkg.content.engines, {node: '24'});
     });
 
+    test('writes the selected minimum Node.js version', async (t: TestContext) => {
+        const {file} = await setupGeneratorTest(generateBase, {
+            destination: '/project',
+            projectName: 'my-app',
+            nodeVersion: '22',
+        });
+
+        t.assert.equal(file('.nvmrc')?.content, '22\n');
+        t.assert.deepEqual(file('package.json')?.content.engines, {node: '22'});
+    });
+
     test('no registry set: does not write .npmrc', async (t: TestContext) => {
         const {file} = await setupGeneratorTest(generateBase, {
             destination: '/project',

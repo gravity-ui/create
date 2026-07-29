@@ -11,6 +11,7 @@ import {
     askDestination,
     askFrontend,
     askLanguage,
+    askNodeVersion,
     askReact,
     askRegistry,
     askStyles,
@@ -108,6 +109,16 @@ export async function runPromptFlow(
         format: languageFormat,
         set: setModelValue(model, 'language'),
         ask: () => askLanguage(prompter, model),
+    });
+
+    // Node.js
+    await resolveStep(prompter, cli.yes, {
+        cli: cli['node-version'],
+        yesDefault: YES_DEFAULTS['node-version'],
+        label: i18n['label_node-version'],
+        format: String,
+        set: setModelValue(model, 'nodeVersion'),
+        ask: () => askNodeVersion(prompter, model),
     });
 
     // Frontend
