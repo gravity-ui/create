@@ -12,11 +12,11 @@ test.describe('base generator', () => {
 
         const nvmrc = file('.nvmrc');
         t.assert.ok(nvmrc);
-        t.assert.equal(nvmrc.content, 'v24\n');
+        t.assert.equal(nvmrc.content, '24\n');
 
         const pkg = file('package.json');
         t.assert.ok(pkg);
-        t.assert.deepEqual(pkg.content.engines, {node: '24.x'});
+        t.assert.deepEqual(pkg.content.engines, {node: '24'});
     });
 
     test('no registry set: does not write .npmrc', async (t: TestContext) => {
