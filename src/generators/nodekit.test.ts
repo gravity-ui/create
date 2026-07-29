@@ -11,6 +11,7 @@ test.describe('nodekit generator', () => {
             language: 'ts',
         });
 
+        t.assert.equal(file('.env-template'), null);
         t.assert.equal(file('src/server/index.ts'), null);
     });
 
@@ -21,6 +22,10 @@ test.describe('nodekit generator', () => {
             language: 'ts',
             hasBackend: true,
         });
+
+        const envTemplate = file('.env-template');
+        t.assert.ok(envTemplate);
+        t.assert.equal(envTemplate.content, 'APP_DEV_MODE=true\n');
 
         const server = file('src/server/index.ts');
         t.assert.ok(server);
