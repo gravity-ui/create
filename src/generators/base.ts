@@ -1,6 +1,7 @@
 import path from 'node:path';
 
 import type {ProjectModel} from '../model/index.js';
+import {NODE_VERSION_MAJOR} from '../utils/constants.js';
 import {writeJson} from '../utils/fs.js';
 import {isModulePackage} from '../utils/isModulePackage.js';
 import {isDefaultRegistry} from '../utils/registry.js';
@@ -23,6 +24,9 @@ export async function generateBase(model: ProjectModel, fs: FileSystem): Promise
         version: '0.0.0',
         private: true,
         ...(isModule ? {type: 'module'} : {}),
+        engines: {
+            node: `${NODE_VERSION_MAJOR}.x`,
+        },
         scripts: model.scripts,
         dependencies: sortKeys(model.packages.dependencies),
         devDependencies: sortKeys(model.packages.devDependencies),
@@ -31,7 +35,10 @@ export async function generateBase(model: ProjectModel, fs: FileSystem): Promise
     await writeJson(fs, path.join(model.destination, 'package.json'), pkg);
 
     await fs.writeFile(path.join(model.destination, '.gitignore'), renderGitignore({}));
-    await fs.writeFile(path.join(model.destination, '.nvmrc'), renderNvmrc({}));
+    await fs.writeFile(
+        path.join(model.destination, '.nvmrc'),
+        renderNvmrc({nodeVersionMajor: NODE_VERSION_MAJOR}),
+    );
 
     await fs.writeFile(
         path.join(model.destination, 'README.md'),
