@@ -1,5 +1,3 @@
-import type {NodeVersion} from '../utils/constants.js';
-
 type Language = 'ts' | 'js';
 
 export type FrontendFeature = 'styles' | 'react';
@@ -14,7 +12,7 @@ export interface ProjectModel {
     language: Language;
 
     // Node.js
-    nodeVersion: NodeVersion;
+    nodeVersion: string;
 
     // Frontend: false = no frontend, array = frontend with these features
     frontend: false | FrontendFeature[];

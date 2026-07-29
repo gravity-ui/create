@@ -114,13 +114,13 @@ test.describe('runPromptFlow', () => {
             text: {
                 'Destination folder': './my-project',
                 'Registry URL': 'https://custom.registry',
+                'Node.js version (node-semver format, minimum 22)': '24.1.0',
             },
             confirm: {
                 'Use custom npm registry?': true,
             },
             select: {
                 Language: 'js',
-                'Node.js version': '22',
                 'Does your project have a frontend?': true,
                 'Will your project have styles?': false,
                 'Will your project use React?': true,
@@ -134,7 +134,7 @@ test.describe('runPromptFlow', () => {
         t.assert.equal(model.projectName, path.basename(model.destination));
         t.assert.equal(model.registry, 'https://custom.registry');
         t.assert.equal(model.language, 'js');
-        t.assert.equal(model.nodeVersion, '22');
+        t.assert.equal(model.nodeVersion, '24.1.0');
         t.assert.deepStrictEqual(model.frontend, ['react']);
         t.assert.equal(model.hasBackend, true);
     });

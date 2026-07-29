@@ -29,6 +29,7 @@
   "dependencies": {
     "@clack/prompts": "^1.6.0",
     "handlebars": "^4.7.9",
+    "semver": "^7.8.5",
     "zod": "^4.4.3"
   },
   "devDependencies": {
@@ -37,6 +38,7 @@
     "@gravity-ui/tsconfig": "^1.0.0",
     "@playwright/test": "^1.61.1",
     "@types/node": "^24.13.3",
+    "@types/semver": "^7.7.1",
     "eslint": "^9.39.4",
     "eslint-plugin-n": "^18.2.1",
     "knip": "^6.23.0",

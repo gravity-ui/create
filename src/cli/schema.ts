@@ -1,7 +1,8 @@
 import {z} from 'zod';
 
-import {DEFAULT_NODE_VERSION, SUPPORTED_NODE_VERSIONS} from '../utils/constants.js';
+import {DEFAULT_NODE_VERSION} from '../utils/constants.js';
 import {validateDestination} from '../utils/destination.js';
+import {validateNodeVersion} from '../utils/nodeVersion.js';
 
 export type FlagGroup = 'project' | 'mode' | 'other';
 
@@ -58,13 +59,20 @@ export const CliSchema = z
             ),
 
         'node-version': z
-            .enum(SUPPORTED_NODE_VERSIONS)
+            .string()
+            .superRefine((value, ctx) => {
+                const message = validateNodeVersion(value);
+                if (message) {
+                    ctx.addIssue({code: 'custom', message});
+                }
+            })
             .optional()
             .meta(
                 flagMeta({
-                    description: 'Node.js version for the generated project',
+                    description:
+                        'Node.js version for the generated project in node-semver format (minimum 22)',
                     group: 'project',
-                    placeholder: '<22|24>',
+                    placeholder: '<semver>',
                 }),
             ),
 
