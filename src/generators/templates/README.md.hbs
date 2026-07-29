@@ -1,3 +1,15 @@
 # {{projectName}}
 
 Bootstrapped with @gravity-ui/create.
+{{#if hasBackend}}
+
+## Environment
+
+Create the local environment file:
+
+```bash
+cp .env-template .env
+```
+
+`APP_DEV_MODE=true` enables human-readable, colorized NodeKit logs.
+{{/if}}

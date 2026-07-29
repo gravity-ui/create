@@ -33,7 +33,7 @@ export async function generateBase(model: ProjectModel, fs: FileSystem): Promise
 
     await fs.writeFile(
         path.join(model.destination, 'README.md'),
-        renderReadme({projectName: model.projectName}),
+        renderReadme({hasBackend: model.hasBackend, projectName: model.projectName}),
     );
 
     if (model.registry && !isDefaultRegistry(model.registry)) {

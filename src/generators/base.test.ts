@@ -4,6 +4,30 @@ import {setupGeneratorTest} from './__fixtures__/setupGeneratorTest.js';
 import {generateBase} from './base.js';
 
 test.describe('base generator', () => {
+    test('backend README documents the environment template', async (t: TestContext) => {
+        const {file} = await setupGeneratorTest(generateBase, {
+            destination: '/project',
+            projectName: 'my-app',
+            hasBackend: true,
+        });
+
+        const readme = file('README.md');
+        t.assert.ok(readme);
+        t.assert.match(String(readme.content), /cp \.env-template \.env/);
+        t.assert.match(String(readme.content), /APP_DEV_MODE=true/);
+    });
+
+    test('project without backend omits environment setup from README', async (t: TestContext) => {
+        const {file} = await setupGeneratorTest(generateBase, {
+            destination: '/project',
+            projectName: 'my-app',
+        });
+
+        const readme = file('README.md');
+        t.assert.ok(readme);
+        t.assert.doesNotMatch(String(readme.content), /\.env-template/);
+    });
+
     test('no registry set: does not write .npmrc', async (t: TestContext) => {
         const {file} = await setupGeneratorTest(generateBase, {
             destination: '/project',
