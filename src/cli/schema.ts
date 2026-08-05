@@ -1,6 +1,8 @@
 import {z} from 'zod';
 
+import {DEFAULT_NODE_VERSION} from '../utils/constants.js';
 import {validateDestination} from '../utils/destination.js';
+import {validateNodeVersion} from '../utils/nodeVersion.js';
 
 export type FlagGroup = 'project' | 'mode' | 'other';
 
@@ -53,6 +55,24 @@ export const CliSchema = z
                     description: 'Project language',
                     group: 'project',
                     placeholder: '<ts|js>',
+                }),
+            ),
+
+        'node-version': z
+            .string()
+            .superRefine((value, ctx) => {
+                const message = validateNodeVersion(value);
+                if (message) {
+                    ctx.addIssue({code: 'custom', message});
+                }
+            })
+            .optional()
+            .meta(
+                flagMeta({
+                    description:
+                        'Node.js version for the generated project in node-semver format (minimum 22)',
+                    group: 'project',
+                    placeholder: '<semver>',
                 }),
             ),
 
@@ -180,8 +200,12 @@ export type ParsedCli = z.infer<typeof CliSchema>;
  */
 export const YES_DEFAULTS = {
     language: 'ts',
+    'node-version': DEFAULT_NODE_VERSION,
     frontend: true,
     styles: true,
     react: true,
     backend: false,
-} satisfies Pick<ParsedCli, 'language' | 'frontend' | 'styles' | 'react' | 'backend'>;
+} satisfies Pick<
+    ParsedCli,
+    'language' | 'node-version' | 'frontend' | 'styles' | 'react' | 'backend'
+>;

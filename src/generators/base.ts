@@ -8,6 +8,7 @@ import type {FileSystem} from '../utils/types.js';
 
 import renderGitignore from './templates/.gitignore.hbs.js';
 import renderNpmrc from './templates/.npmrc.hbs.js';
+import renderNvmrc from './templates/.nvmrc.hbs.js';
 import renderReadme from './templates/README.md.hbs.js';
 
 function sortKeys(record: Record<string, string>): Record<string, string> {
@@ -22,6 +23,9 @@ export async function generateBase(model: ProjectModel, fs: FileSystem): Promise
         version: '0.0.0',
         private: true,
         ...(isModule ? {type: 'module'} : {}),
+        engines: {
+            node: model.nodeVersion,
+        },
         scripts: model.scripts,
         dependencies: sortKeys(model.packages.dependencies),
         devDependencies: sortKeys(model.packages.devDependencies),
@@ -30,6 +34,10 @@ export async function generateBase(model: ProjectModel, fs: FileSystem): Promise
     await writeJson(fs, path.join(model.destination, 'package.json'), pkg);
 
     await fs.writeFile(path.join(model.destination, '.gitignore'), renderGitignore({}));
+    await fs.writeFile(
+        path.join(model.destination, '.nvmrc'),
+        renderNvmrc({nodeVersion: model.nodeVersion}),
+    );
 
     await fs.writeFile(
         path.join(model.destination, 'README.md'),

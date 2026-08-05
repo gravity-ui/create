@@ -12,6 +12,7 @@ test.describe('listFields', () => {
             [
                 'out',
                 'language',
+                'node-version',
                 'frontend',
                 'styles',
                 'react',
@@ -52,7 +53,7 @@ test.describe('listFields', () => {
 
     test('classifies plain string fields as kind "string"', (t: TestContext) => {
         const fields = listFields();
-        for (const name of ['out', 'registry']) {
+        for (const name of ['out', 'node-version', 'registry']) {
             const field = fields.find((f) => f.name === name);
             t.assert.equal(field?.kind, 'string');
         }

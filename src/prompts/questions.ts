@@ -1,8 +1,9 @@
 import path from 'node:path';
 
 import type {ProjectModel} from '../model/index.js';
-import {DEFAULT_NPM_REGISTRY} from '../utils/constants.js';
+import {DEFAULT_NODE_VERSION, DEFAULT_NPM_REGISTRY} from '../utils/constants.js';
 import {validateDestination} from '../utils/destination.js';
+import {validateNodeVersion} from '../utils/nodeVersion.js';
 
 import {i18n} from './i18n.js';
 import type {Prompter} from './types.js';
@@ -55,6 +56,17 @@ export async function askLanguage(prompter: Prompter, model: ProjectModel): Prom
     });
 
     model.language = language;
+}
+
+export async function askNodeVersion(prompter: Prompter, model: ProjectModel): Promise<void> {
+    const nodeVersion = await prompter.text({
+        message: i18n['label_node-version'],
+        placeholder: DEFAULT_NODE_VERSION,
+        defaultValue: DEFAULT_NODE_VERSION,
+        validate: validateNodeVersion,
+    });
+
+    model.nodeVersion = nodeVersion;
 }
 
 export async function askFrontend(prompter: Prompter): Promise<boolean> {

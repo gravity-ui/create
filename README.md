@@ -21,6 +21,7 @@ npm create @gravity-ui
 | --- | --- |
 | `--out <path>` | Destination folder for the new project |
 | `--language <ts\|js>` | Project language (ts\|js) |
+| `--node-version <semver>` | Node.js version for the generated project in node-semver format (minimum 22) |
 | `--frontend, --no-frontend` | Include frontend setup |
 | `--styles, --no-styles` | Include stylelint (requires --frontend) |
 | `--react, --no-react` | Include React + JSX transform (requires --frontend) |
@@ -83,6 +84,7 @@ Three shapes: app-builder layout (frontend and/or backend selected), plain TS en
 ```
 .
 |-- .gitignore
+|-- .nvmrc
 |-- .prettierrc.js
 |-- .stylelintrc.json          # only with styles
 |-- README.md

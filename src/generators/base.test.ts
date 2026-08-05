@@ -4,6 +4,32 @@ import {setupGeneratorTest} from './__fixtures__/setupGeneratorTest.js';
 import {generateBase} from './base.js';
 
 test.describe('base generator', () => {
+    test('writes the supported Node.js version to .nvmrc and package.json', async (t: TestContext) => {
+        const {file} = await setupGeneratorTest(generateBase, {
+            destination: '/project',
+            projectName: 'my-app',
+        });
+
+        const nvmrc = file('.nvmrc');
+        t.assert.ok(nvmrc);
+        t.assert.equal(nvmrc.content, '24\n');
+
+        const pkg = file('package.json');
+        t.assert.ok(pkg);
+        t.assert.deepEqual(pkg.content.engines, {node: '24'});
+    });
+
+    test('writes the selected minimum Node.js version', async (t: TestContext) => {
+        const {file} = await setupGeneratorTest(generateBase, {
+            destination: '/project',
+            projectName: 'my-app',
+            nodeVersion: '22',
+        });
+
+        t.assert.equal(file('.nvmrc')?.content, '22\n');
+        t.assert.deepEqual(file('package.json')?.content.engines, {node: '22'});
+    });
+
     test('no registry set: does not write .npmrc', async (t: TestContext) => {
         const {file} = await setupGeneratorTest(generateBase, {
             destination: '/project',

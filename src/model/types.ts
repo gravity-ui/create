@@ -11,6 +11,9 @@ export interface ProjectModel {
     // Language
     language: Language;
 
+    // Node.js
+    nodeVersion: string;
+
     // Frontend: false = no frontend, array = frontend with these features
     frontend: false | FrontendFeature[];
 
